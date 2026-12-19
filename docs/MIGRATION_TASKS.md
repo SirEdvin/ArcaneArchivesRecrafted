@@ -626,7 +626,9 @@ Session entry point: [HANDOFF.md](HANDOFF.md). Historical evidence below remains
 
 Architecture: one canonical Java/resource tree, four flat Stonecutter leaves, and loader-specific build scripts and conditional entrypoints. Keep mechanics shared and introduce loader adapters only for actual API differences; do not introduce a separately published common module without a need.
 
-Tech stack: Java 17 (1.20.1), Java 21 (1.21.1), Mojang mappings, Gradle 9.6.1, Stonecutter 0.9.7, Loom Back Compat 0.4 / Loom 1.17.12, ModDevGradle 2.0.143. Exact loader and API pins live in `../stonecutter.properties.toml`.
+Tech stack: Java 17 (1.20.1), Java 21 (1.21.1), Mojang mappings, Gradle 9.9.1 on JDK 25, Stonecutter 0.10.1, Loom Back Compat 0.4 / Loom 1.17.12, ModDevGradle 2.0.143. Exact loader and API pins live in `../stonecutter.properties.toml`.
+
+- [x] Verify the build upgrade against `d1f31e1`: all four active positions matched the baseline's 1,115 XML cases (no failures, errors or skips), required GameTests (7/8/7/7) and four production/source artifact pairs. All switches, including a repeated Forge round trip, reset to byte-identical `1.21.1-fabric` sources.
 
 Implementation is direct, not delegated. Checkboxes describe verified work, not intentions. No commits/pushes without authorization. All Gradle commands must use the timeout/file-logging wrapper in `../AGENTS.md`.
 
