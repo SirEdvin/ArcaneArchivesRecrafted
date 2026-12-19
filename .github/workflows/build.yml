@@ -26,6 +26,7 @@ jobs:
           java-version: |
             17
             21
+            25
       # Deliberately no Gradle cache: every hosted run checks fresh resolution.
       - name: Build all four leaves and run native suites
         shell: bash
@@ -34,7 +35,7 @@ jobs:
           LOG="build/ci-gradle-$(date +%Y%m%d-%H%M%S).log"
           START=$SECONDS
           status=0
-          timeout --foreground 10m ./gradlew build --continue --no-daemon \
+          timeout --foreground 10m ./gradlew build --continue --no-daemon --max-workers=1 \
             -Porg.gradle.java.installations.auto-detect=false \
             -Porg.gradle.java.installations.auto-download=false \
             -Porg.gradle.java.installations.paths="$JAVA_HOME_17_X64,$JAVA_HOME_21_X64" >"$LOG" 2>&1 || status=$?

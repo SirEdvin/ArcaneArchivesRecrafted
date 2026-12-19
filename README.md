@@ -23,7 +23,7 @@ Patchouli is a required external dependency on both client and server, pinned pe
 
 ## Build
 
-Use Java 21 to run Gradle; the build selects Java 17 for Minecraft 1.20.1 and Java 21 for 1.21.1. Run the exact timed/logged build command in `AGENTS.md`. Root `build` selects all four leaves. Canonical editing state is `1.21.1-fabric`.
+Use JDK 25 for `JAVA_HOME` and your IDE's Gradle JVM (Gradle 9.9.1, Stonecutter 0.10.1). The build still selects Java 17 for Minecraft 1.20.1 and Java 21 for 1.21.1. Run the exact timed/logged build command in `AGENTS.md`. Root `build` selects all four leaves. Canonical editing state is `1.21.1-fabric`.
 
 Verify packaged artifacts with `python3 scripts/verify_artifacts.py`. Root `build` runs shared JUnit tests on all four leaves; XML reports are in `versions/<node>/build/test-results/test/`. These utility tests do not replace gameplay/client/server tests. See `docs/HANDOFF.md` for the current verification map; `docs/migration/FOUNDATION.md` records the original utility slice only.
 
